@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-primary-action: var(--color-teal-700);
+}
+
 @media print {
   @page {
     margin: 14mm 10mm 17mm;
