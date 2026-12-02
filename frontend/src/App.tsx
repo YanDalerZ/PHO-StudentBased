@@ -33,6 +33,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import UserManagement from './pages/admin/UserManagement';
 import ContactSupport from './pages/public/ContactSupport';
 import AccountSetup from './pages/public/AccountSetup';
+import { CookiePolicy, PrivacyPolicy } from './pages/public/PolicyPages';
 import SupportQueue from './pages/admin/SupportQueue';
 import ProvisionRequestedUser from './pages/admin/ProvisionRequestedUser';
 import ModuleManagement from './pages/admin/ModuleManagement';
@@ -117,6 +118,8 @@ const App: React.FC = () => {
             <Route path="/register/:token" element={<PublicRegistration />} />
             <Route path="/contact" element={<ContactSupport />} />
             <Route path="/account-setup" element={<AccountSetup />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/cookie-policy" element={<CookiePolicy />} />
             <Route path="/forbidden" element={<ProtectedRoute><AccessDenied /></ProtectedRoute>} />
 
             {/* Student Registration Route (Teacher / SuperUser Staff Only) */}

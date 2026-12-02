@@ -16,8 +16,8 @@ interface AuthContextType {
   checkAuth: () => Promise<void>;
 }
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-const isPublicIntake = () => /^\/(?:(?:contact|account-setup)\/?$|register\/)/i.test(window.location.pathname);
-const isPortalPage = () => !isPublicIntake() && !/^\/Login\/?$/i.test(window.location.pathname);
+const isPublicPage = () => /^\/(?:(?:contact|account-setup|privacy-policy|cookie-policy)\/?$|register\/)/i.test(window.location.pathname);
+const isPortalPage = () => !isPublicPage() && !/^\/Login\/?$/i.test(window.location.pathname);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'));
@@ -92,16 +92,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return refreshPromise.current;
   }, [clearState, setCurrentSession]);
 
-  // Public intake uses only publicApi. Never validate or transmit a
-  // signed-in portal token while rendering that route.
+  // Public pages do not need a portal session or its credentials.
   useEffect(() => {
-    if (isPublicIntake()) return;
+    if (isPublicPage()) return;
     void checkAuth();
   }, [checkAuth]);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (isPublicIntake()) { clearState(); return; }
+      if (isPublicPage()) { clearState(); return; }
       if (event.key === 'token') {
         if (!event.newValue) {
           clearState();

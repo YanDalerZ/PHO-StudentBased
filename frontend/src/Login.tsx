@@ -265,6 +265,14 @@ const Login: React.FC = () => {
                                 Contact &amp; Support
                             </a>
                         </p>
+                        <nav aria-label="Policies" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm">
+                            <a href="/privacy-policy" className="rounded-sm py-2 font-semibold text-emerald-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                                Privacy Policy
+                            </a>
+                            <a href="/cookie-policy" className="rounded-sm py-2 font-semibold text-emerald-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                                Cookie Policy
+                            </a>
+                        </nav>
                     </div>
 
                 </div>
